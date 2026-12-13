@@ -19,13 +19,16 @@ export function createSocket(options) {
     const auth = options.auth;
     // Start refreshing expired tokens even before the WS connection is open.
     // We know that we will need auth anyway.
-    let authRefreshTask = auth.expired
-        ? auth.refreshAccessToken().then(() => {
+    let authRefreshTask;
+    if (auth.expired) {
+        authRefreshTask = auth.refreshAccessToken();
+        // handleOpen awaits the task itself so a failure reaches its error
+        // handling. Observe it here too, the socket may never open.
+        const clearAuthRefreshTask = () => {
             authRefreshTask = undefined;
-        }, () => {
-            authRefreshTask = undefined;
-        })
-        : undefined;
+        };
+        authRefreshTask.then(clearAuthRefreshTask, clearAuthRefreshTask);
+    }
     // Convert from http:// -> ws://, https:// -> wss://
     const url = auth.wsUrl;
     const connectTimeout = (_a = options.connectTimeout) !== null && _a !== void 0 ? _a : DEFAULT_CONNECT_TIMEOUT;

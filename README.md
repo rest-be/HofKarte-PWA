@@ -1,6 +1,6 @@
 # HofKarte-PWA
 
-**Version: 2.1.0** – siehe Abschnitt [Version](#version) unten für die
+**Version: 2.1.1** – siehe Abschnitt [Version](#version) unten für die
 installierte Version auf einem konkreten Gerät.
 
 Progressive Web App für HofKarte – ein reiner, zustandsloser Client für die
@@ -9,7 +9,8 @@ Hofläden ansehen, auf der Karte finden, vor Ort erfassen, ergänzen und
 bearbeiten – auf dem Smartphone wie eine App, in vier Sprachen
 (Deutsch, Français, Italiano, English).
 
-> **Status: Release `2.1.0`** (aufbauend auf `2.0.0`). Neu: Sonderöffnungszeiten bearbeiten, Öffnungszeiten schneller
+> **Status: Release `2.1.1`** (Wartungs- und Sicherheitsrelease, keine neuen Funktionen; Funktionsumfang wie `2.1.0`).
+> Neu in 2.1.0: Sonderöffnungszeiten bearbeiten, Öffnungszeiten schneller
 > erfassen und «Schild lesen» (Texterkennung im Browser, ohne KI). Automatisiert
 > getestet (367 Smoke-Tests); «Schild lesen» wurde auf einem iPhone
 > ausprobiert. Dynamic Type, VoiceOver, Teilen-Dialog, Apple-Karten-Link und
@@ -17,7 +18,12 @@ bearbeiten – auf dem Smartphone wie eine App, in vier Sprachen
 > Einschränkungen»). Voraussetzung unverändert: HofKarte-HA ab 2026.10.1, für
 > den Schalter «24h-Automat» ab 2026.10.2. Die Übersicht der Änderungen steht
 > in [`CHANGELOG.md`](CHANGELOG.md) und
-> [`RELEASE_NOTES_2.1.0.md`](RELEASE_NOTES_2.1.0.md).
+> [`RELEASE_NOTES_2.1.1.md`](RELEASE_NOTES_2.1.1.md).
+>
+> **Sicherheitshinweis:** Home Assistant 2026.12.1 und älter enthalten kritische
+> Schwachstellen in der Bibliothek `orjson` (behoben in 2026.12.2, siehe
+> `SECURITY.md`). Die App selbst ist nicht betroffen; bitte Home Assistant
+> aktualisieren.
 
 ## Dokumentation
 
@@ -25,7 +31,7 @@ bearbeiten – auf dem Smartphone wie eine App, in vier Sprachen
 |---|---|
 | [`docs/benutzerhandbuch.md`](docs/benutzerhandbuch.md) | Bedienung für Endanwender:innen (Einrichten, Ansehen, Erfassen, Einstellungen, Fehlerbehebung) |
 | [`CHANGELOG.md`](CHANGELOG.md) | Alle Änderungen je Version |
-| [`RELEASE_NOTES_2.1.0.md`](RELEASE_NOTES_2.1.0.md), [`RELEASE_NOTES_2.0.0.md`](RELEASE_NOTES_2.0.0.md) | Überblick über die Releases 2.1.0 und 2.0.0 |
+| [`RELEASE_NOTES_2.1.1.md`](RELEASE_NOTES_2.1.1.md), [`RELEASE_NOTES_2.1.0.md`](RELEASE_NOTES_2.1.0.md), [`RELEASE_NOTES_2.0.0.md`](RELEASE_NOTES_2.0.0.md) | Überblick über die Releases 2.1.1, 2.1.0 und 2.0.0 |
 | [`docs/umsetzungsplan-2.1.md`](docs/umsetzungsplan-2.1.md) | Entscheide und Phasen von 2.1.0 |
 | [`SECURITY.md`](SECURITY.md) | Sicherheitsmodell, Datenschutz, Meldeweg |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | Entwicklung, Tests, Versionierung, Release-Ablauf |
@@ -181,6 +187,7 @@ und der Versionsangabe im Startbild (`index.html`, vom Test gegen
 
 | Version | Datum | Wesentliche Änderungen |
 |---|---|---|
+| 2.1.1 | 2026-12-13 | Wartung und Sicherheit: home-assistant-js-websocket 9.10.0, node_modules-Symlink aus dem Repository entfernt, Hygiene-Test, Dependabot, bereinigter Deploy-Workflow. Keine neuen Funktionen. |
 | 2.1.0 | 2026-11-14 | Produktiver Release: Funktionsstand von 2.1.0-rc.1, keine funktionalen Änderungen. |
 | 2.1.0-rc.1 | 2026-10-30 | Release Candidate: Funktionsstand wie dev.4, Dokumentation und Tests vervollständigt. |
 | 2.1.0-dev.4 | 2026-10-30 | Schild lesen: Foto auswerten, Vergleich, Übernahme (Phase 4 von 2.1.0). |

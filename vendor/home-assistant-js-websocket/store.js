@@ -12,8 +12,11 @@ export const createStore = (state) => {
         }
         listeners = out;
     }
-    function setState(update, overwrite) {
+    function setState(update, overwrite, notify = true) {
         state = overwrite ? update : Object.assign(Object.assign({}, state), update);
+        if (!notify) {
+            return;
+        }
         let currentListeners = listeners;
         for (let i = 0; i < currentListeners.length; i++) {
             currentListeners[i](state);
@@ -54,6 +57,7 @@ export const createStore = (state) => {
          * Apply a partial state object to the current state, invoking registered listeners.
          * @param {Object} update				An object with properties to be merged into state
          * @param {Boolean} [overwrite=false]	If `true`, update will replace state instead of being merged into it
+         * @param {Boolean} [notify=true]	If `false`, listeners are not called
          */
         setState,
         clearState() {

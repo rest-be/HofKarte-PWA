@@ -21,7 +21,7 @@
  * diese liegen ausschliesslich in IndexedDB (siehe src/storage.js).
  */
 
-const CACHE_VERSION = "hofkarte-pwa-v39";
+const CACHE_VERSION = "hofkarte-pwa-v40";
 
 /**
  * Eigener Cache für die Texterkennung (OCR, vendor/tesseract*): rund 10 MB,
@@ -88,6 +88,7 @@ const APP_SHELL_DATEIEN = [
   "./vendor/home-assistant-js-websocket/messages.js",
   "./vendor/home-assistant-js-websocket/services.js",
   "./vendor/home-assistant-js-websocket/socket.js",
+  "./vendor/home-assistant-js-websocket/states.js",
   "./vendor/home-assistant-js-websocket/store.js",
   "./vendor/home-assistant-js-websocket/types.js",
   "./vendor/home-assistant-js-websocket/util.js",

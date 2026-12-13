@@ -1,5 +1,6 @@
 import { getCollection } from "./collection.js";
 import { getConfig } from "./commands.js";
+import { isConnectionLost } from "./errors.js";
 function processComponentLoaded(state, event) {
     if (state === undefined)
         return null;
@@ -10,7 +11,13 @@ function processComponentLoaded(state, event) {
 const fetchConfig = (conn) => getConfig(conn);
 const subscribeUpdates = (conn, store) => Promise.all([
     conn.subscribeEvents(store.action(processComponentLoaded), "component_loaded"),
-    conn.subscribeEvents(() => fetchConfig(conn).then((config) => store.setState(config, true)), "core_config_updated"),
+    conn.subscribeEvents(() => fetchConfig(conn)
+        .then((config) => store.setState(config, true))
+        .catch((err) => {
+        if (!isConnectionLost(err)) {
+            throw err;
+        }
+    }), "core_config_updated"),
 ]).then((unsubs) => () => unsubs.forEach((unsub) => unsub()));
 export const configColl = (conn) => getCollection(conn, "_cnf", fetchConfig, subscribeUpdates);
 export const subscribeConfig = (conn, onChange) => configColl(conn).subscribe(onChange);

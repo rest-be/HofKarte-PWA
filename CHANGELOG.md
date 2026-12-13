@@ -11,7 +11,33 @@ Zuordnung zur Integration HofKarte-HA steht im README.
 
 ## [Unreleased]
 
-Noch keine Änderungen seit `2.1.0`.
+Noch keine Änderungen seit `2.1.1`.
+
+## [2.1.1] - 2026-12-13
+
+Wartungs- und Sicherheitsrelease nach dem Home-Assistant-Sicherheitsupdate
+`2026.12.2` (kritische `orjson`-Schwachstellen im Kern von Home Assistant,
+Advisory vom 10.12.2026). Keine neuen Funktionen. Passt zu HofKarte-HA `2026.12.0`;
+die PWA bleibt ab HofKarte-HA 2026.10.1 nutzbar. Überblick: `RELEASE_NOTES_2.1.1.md`.
+
+### Sicherheit
+
+- Hinweis in README, `SECURITY.md` und Release Notes: Home Assistant auf
+  2026.12.2 oder neuer halten. Die PWA selbst ist nicht betroffen.
+- Code auf weitere Schwachstellen geprüft (XSS, CSP, Service Worker, Token,
+  Links, Fremdadressen): keine neuen Befunde.
+
+### Geändert (technische Schuld)
+
+- `home-assistant-js-websocket` 9.7.0 auf 9.10.0 (neue Datei `states.js`, in der
+  Offline-Liste des Service Workers ergänzt; `haws.umd.js` bewusst nicht
+  mitgeliefert). `CACHE_VERSION` auf `hofkarte-pwa-v40`.
+- Versehentlich eingechecktes `node_modules`-Symlink entfernt; `.gitignore`
+  verwendet jetzt `node_modules` ohne Schrägstrich (erfasst auch einen Link).
+- Neuer Test `tests/hygiene-test.mjs` (`npm run test:hygiene`).
+- GitHub: Dependabot (Aktionen, npm); im Deploy-Workflow den Diagnose-Schritt
+  entfernt. Playwright `^1.63.0` in `package.json`.
+- Geprüft und unverändert: Leaflet 1.9.4, tesseract.js 7.0.0 (jeweils aktuell).
 
 ## [2.1.0] - 2026-11-14
 
