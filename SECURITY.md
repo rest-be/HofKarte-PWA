@@ -58,6 +58,14 @@ ausschliesslich mit deiner eigenen Instanz.
   Sie werden maskiert, nur als Vorschlag angezeigt und nie ohne ausdrückliche
   Auswahl übernommen. KI-Vermutungen sind nie vorausgewählt.
 
+**Abhängigkeiten und Home Assistant (Stand 13.12.2026).** Am 10.12.2026 wurden
+kritische Schwachstellen in der Python-Bibliothek `orjson` veröffentlicht
+(Trail of Bits); Home Assistant 2026.12.1 und älter sind betroffen, behoben in
+**2026.12.2**. Die PWA selbst ist nicht betroffen (JavaScript, kein `orjson`),
+sendet aber Daten an deine Home-Assistant-Instanz: bitte diese auf 2026.12.2 oder
+neuer halten. Die Bibliothek `home-assistant-js-websocket` wurde auf 9.10.0
+aktualisiert; Leaflet 1.9.4 und tesseract.js 7.0.0 sind aktuell.
+
 **Lieferkette.**
 - Keine Drittanbieter-Skripte zur Laufzeit und kein CDN. `home-assistant-js-websocket`
   (Apache-2.0) und Leaflet (BSD-2-Clause) liegen unverändert unter `vendor/`

@@ -1,4 +1,5 @@
 import { createStore } from "./store.js";
+import { isConnectionLost } from "./errors.js";
 // Time to wait to unsubscribe from updates after last subscriber unsubscribes
 const UNSUB_GRACE_PERIOD = 5000; // 5 seconds
 const DEBUG = false;
@@ -47,6 +48,12 @@ export const getCollection = (conn, key, fetchCollection, subscribeUpdates, opti
         }
         if (subscribeUpdates) {
             unsubProm = subscribeUpdates(conn, store);
+            // The subscription is gone when the connection is closed for good.
+            unsubProm.catch((err) => {
+                if (!isConnectionLost(err)) {
+                    throw err;
+                }
+            });
         }
         if (fetchCollection) {
             // Fetch when connection re-established.
@@ -64,9 +71,9 @@ export const getCollection = (conn, key, fetchCollection, subscribeUpdates, opti
         if (unsubProm)
             unsubProm.then((unsub) => {
                 unsub();
-            });
+            }, () => undefined);
         store.clearState();
-        conn.removeEventListener("ready", refresh);
+        conn.removeEventListener("ready", refreshSwallow);
         conn.removeEventListener("disconnected", handleDisconnect);
     };
     const scheduleTeardownUpdateSubscription = () => {
@@ -99,12 +106,25 @@ export const getCollection = (conn, key, fetchCollection, subscribeUpdates, opti
                 setupUpdateSubscription();
             }
             const unsub = store.subscribe(subscriber);
+            let initialTimer;
             if (store.state !== undefined) {
                 // Don't call it right away so that caller has time
                 // to initialize all the things.
-                setTimeout(() => subscriber(store.state), 0);
+                // Unsubscribing clears the timer, and teardown needs this subscriber
+                // gone first, so the state is still there when it fires.
+                initialTimer = setTimeout(() => {
+                    initialTimer = undefined;
+                    subscriber(store.state);
+                }, 0);
             }
+            let unsubscribed = false;
             return () => {
+                // Cleanup code tends to run twice, don't let that drive active negative.
+                if (unsubscribed) {
+                    return;
+                }
+                unsubscribed = true;
+                clearTimeout(initialTimer);
                 unsub();
                 active--;
                 if (DEBUG) {

@@ -19,7 +19,7 @@
  * Vorgehensplan und im Startbild in index.html (`.splash-version`)
  * nachziehen; der Smoke-Test prüft die Übereinstimmung.
  */
-export const APP_VERSION = "2.1.0";
+export const APP_VERSION = "2.1.1";
 
 /**
  * Release Notes (neueste zuerst), angezeigt auf dem Einrichtungsbildschirm
@@ -27,6 +27,14 @@ export const APP_VERSION = "2.1.0";
  * ergänzen (und die Tabelle im README nachziehen).
  */
 export const RELEASE_NOTES = [
+  {
+    version: "2.1.1",
+    datum: "2026-12-13",
+    punkte: [
+      "Wartung und Sicherheit: Bibliothek für die Verbindung zu Home Assistant aktualisiert (9.7.0 auf 9.10.0); keine neuen Funktionen.",
+      "Home Assistant selbst sollte auf Version 2026.12.2 oder neuer sein (Sicherheitsupdate); die App ist davon nicht betroffen.",
+    ],
+  },
   {
     version: "2.1.0",
     datum: "2026-11-14",

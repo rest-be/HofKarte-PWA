@@ -5,9 +5,10 @@
   "type": "module",
   "scripts": {
     "test:smoke": "node tests/run-smoke-tests.mjs",
-    "test:i18n": "node tests/i18n-test.mjs"
+    "test:i18n": "node tests/i18n-test.mjs",
+    "test:hygiene": "node tests/hygiene-test.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.47.0"
+    "playwright": "^1.63.0"
   }
 }

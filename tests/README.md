@@ -28,6 +28,7 @@ Verbindungsversuch bewusst immer einen `connection_lost`-Fehler.
 
 ## Abdeckung
 
+- **2.1.1:** `node tests/hygiene-test.mjs` (ohne Browser): keine Symlinks im Repository, Content-Security-Policy ohne `unsafe-*`, kein CDN, Offline-Liste des Service Workers vollständig.
 - **2.1.0:** Sonderöffnungszeiten im Editor (Einheiten- und Oberflächentests,
   Validierung, leere Liste wird gesendet), Zeittext-Parser (DE/FR/IT/EN) und
   Schnellerfassung (Vorlagen, «Wie Vortag», Kopieren, Texteingabe, XSS),
